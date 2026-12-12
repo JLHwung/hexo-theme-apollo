@@ -78,6 +78,20 @@ If you want to show excerpt(core content of article) to your visitors, do add HT
 
 ![https://cloud.githubusercontent.com/assets/9530963/14064341/0fa3c754-f432-11e5-8ad7-5d063d4a0886.png](https://cloud.githubusercontent.com/assets/9530963/14064341/0fa3c754-f432-11e5-8ad7-5d063d4a0886.png)
 
+## Math
+
+MathJax 4 is loaded only where it is needed. Add `mathjax: true` to the front matter of a post that contains math:
+
+```md
+title: Lorem ipsum
+mathjax: true
+---
+```
+
+Write TeX between `$$…$$` or `\[…\]` for display math and `\(…\)` for inline math. In Markdown a backslash needs escaping, so type `\\(` and `\\[`. If the post's title or excerpt contains math, the home page and the other listing pages load MathJax too.
+
+Coming from MathJax 2: only TeX input is loaded. Rewrite hand-written `<script type="math/tex">` elements with the delimiters above (`<script type="math/tex; mode=display">` becomes `$$…$$`). AsciiMath is not loaded; in Markdown, backtick-delimited AsciiMath becomes inline code, which MathJax never typesets.
+
 ## Comment Plugin
 
 Hexo-theme-apollo support two comment plugins: Disqus and Duoshuo. please set like this in your `theme/_config.yml`:

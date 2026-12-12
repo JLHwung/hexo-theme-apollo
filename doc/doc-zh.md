@@ -43,6 +43,20 @@ hexo clean && hexo g
 
 ![https://cloud.githubusercontent.com/assets/9530963/14064341/0fa3c754-f432-11e5-8ad7-5d063d4a0886.png](https://cloud.githubusercontent.com/assets/9530963/14064341/0fa3c754-f432-11e5-8ad7-5d063d4a0886.png)
 
+## 数学公式
+
+MathJax 4 只在需要的页面加载。在包含公式的文章的 front matter 中添加 `mathjax: true`：
+
+```md
+title: Lorem ipsum
+mathjax: true
+---
+```
+
+行间公式写在 `$$…$$` 或 `\[…\]` 之间，行内公式写在 `\(…\)` 之间。Markdown 中反斜杠需要转义，即输入 `\\(` 和 `\\[`。如果文章标题或摘要中含有公式，首页和其他文章列表页也会加载 MathJax。
+
+从 MathJax 2 迁移：现在只加载 TeX 输入。手写的 `<script type="math/tex">` 元素需要改用上面的定界符（`<script type="math/tex; mode=display">` 改为 `$$…$$`）。不再加载 AsciiMath；在 Markdown 中，用反引号包裹的 AsciiMath 会变成行内代码，MathJax 从不排版代码。
+
 ## 评论插件
 
 Hexo-theme-apollo 支持两种评论插件：Disqus 和 Duoshuo. 请在 `theme/_config.yml` 文件中做如下配置:
