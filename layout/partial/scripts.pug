@@ -1,5 +1,8 @@
-//- LaTeX: only on pages with `mathjax: true` in their front matter
-if page.mathjax
+//- LaTeX: only on pages with `mathjax: true` in their front matter, or on
+//- on home pages showing an excerpt of such a post that contains TeX delimiters
+- var hasTeX = function (html) { return /\$\$|\\\(|\\\[|\\begin\{/.test(html || '') }
+- var listedMath = is_home() && page.posts.some(function (post) { return post.mathjax && hasTeX(post.excerpt) })
+if page.mathjax || listedMath
     script(defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js" integrity="sha384-IgpmJyK7IVIVd18E1Ubslp9a1s6/6VBt9aJFbpzNIJPPMaxwEV7OxR/xY0hHbSck" crossorigin="anonymous")
 //- Analytics tracking
 - var ga = theme.ga
