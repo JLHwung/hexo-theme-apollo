@@ -88,7 +88,12 @@ mathjax: true
 ---
 ```
 
-Write TeX between `$$…$$` or `\[…\]` for display math and `\(…\)` for inline math. In Markdown a backslash needs escaping, so type `\\(` and `\\[`. If the post's title or excerpt contains math, the home page and the other listing pages load MathJax too.
+Write TeX between `$$…$$` or `\[…\]` for display math and `\(…\)` for inline math. Markdown is rendered before MathJax runs, including inside these delimiters:
+
+- A backslash before punctuation is a Markdown escape and disappears, so double it: type `\\(` and `\\[` for the delimiters, `\\{` and `\\}` for braces, and `\\\\` for a TeX line break. A backslash before letters, as in `\frac`, needs no change.
+- `*` and `_` can turn into emphasis: `$$a*b*c$$` renders as `$$a<em>b</em>c$$`, which MathJax cannot match. Escape them as `\*` and `\_`. Subscripts such as `x_1` and `a_{i}` are usually safe.
+
+If the post's title or excerpt contains math, the home page and the other listing pages load MathJax too.
 
 Coming from MathJax 2: only TeX input is loaded. Rewrite hand-written `<script type="math/tex">` elements with the delimiters above (`<script type="math/tex; mode=display">` becomes `$$…$$`). AsciiMath is not loaded; in Markdown, backtick-delimited AsciiMath becomes inline code, which MathJax never typesets.
 
