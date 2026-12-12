@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables" as *;
 ::selection {
     color: $white;
     background-color: $primary-color;

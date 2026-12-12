@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "variables" as *;
+
 footer {
     padding-bottom: 1px;
     .copyright {
@@ -5,7 +8,7 @@ footer {
         border-top: 1px solid $neutral-gray-light;
         text-align: center;
         p, a {
-            color: mix($neutral-gray, $neutral-gray-light);
+            color: color.mix($neutral-gray, $neutral-gray-light);
             font-size: 14px;
             font-weight: 100;
         }

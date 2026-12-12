@@ -1,4 +1,5 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 .paginator {
     margin: 4em 0;
     text-align: center;
@@ -12,7 +13,7 @@
         color: $white;
         background-color: $complementary-color;
         &:hover {
-            background-color: darken($complementary-color, 6);
+            background-color: color.adjust($complementary-color, $lightness: -6%, $space: hsl);
         }
     }
 }

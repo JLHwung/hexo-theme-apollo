@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables" as *;
 .home.post-list {
     margin: 2em 0;
     .post-list-item {
