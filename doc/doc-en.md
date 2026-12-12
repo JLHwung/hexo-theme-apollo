@@ -22,6 +22,15 @@ cd themes/apollo
 git pull
 ```
 
+The theme requires Dart Sass 1.79.0 or later; older versions fail to compile the stylesheet with `Undefined function`. After updating the theme, upgrade the renderer and the Sass it uses, from the blog's root directory:
+
+``` bash
+npm install hexo-renderer-sass@latest
+npm update sass
+```
+
+The first command also replaces a hexo-renderer-sass older than 0.5.0, which uses LibSass (node-sass), with one that uses Dart Sass. Upgrading the renderer alone keeps the Sass version already in your lockfile, so the second command is needed too.
+
 ## Meta Description
 
 If you want to set meta description information, please set `desc` property and value to each post — the better method is setting default `desc` property to your scaffolds files, just like:
