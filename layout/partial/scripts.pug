@@ -1,14 +1,11 @@
-//- LaTex
-script(type="text/x-mathjax-config").
-    MathJax.Hub.Config({
-        messageStyle: "none"
-      });
-script(async src="//cdn.bootcss.com/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous")
-
-script(src="//cdn.bootcss.com/lozad.js/1.0.9/lozad.min.js" integrity="sha384-urY8YZBpnTlrxD0rgtS5qJcmWYHRMkGgfTHqgdmvSRhbOppwbgFLl5wzdfANODNP" crossorigin="anonymous")
-
-script.
-    lozad().observe();
+//- LaTeX: only on pages with `mathjax: true` in their front matter, or on
+//- listing pages showing TeX from such a post: its title on any listing,
+//- its excerpt on home pages (the only listings that render excerpts)
+- var hasTeX = function (html) { return /\$\$|\\\(|\\\[|\\begin\{/.test(html || '') }
+- var showsTeX = function (post) { return hasTeX(post.title) || (is_home() && hasTeX(post.excerpt)) }
+- var listedMath = page.posts && page.posts.some(function (post) { return post.mathjax && showsTeX(post) })
+if page.mathjax || listedMath
+    script(defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js" integrity="sha384-IgpmJyK7IVIVd18E1Ubslp9a1s6/6VBt9aJFbpzNIJPPMaxwEV7OxR/xY0hHbSck" crossorigin="anonymous")
 //- Analytics tracking
 - var ga = theme.ga
 if ga

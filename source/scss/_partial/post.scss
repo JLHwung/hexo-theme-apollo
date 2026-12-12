@@ -1,4 +1,5 @@
-@import "variables";
+@use "sass:string";
+@use "variables" as *;
 
 .post {
     padding-top: 1em;
@@ -173,7 +174,7 @@ pre {
 @mixin code-signs($keys) {
     @each $key in $keys {
         .highlight.#{$key} .code:after {
-            content: to-upper-case($key);
+            content: string.to-upper-case($key);
             @extend %code-base;
         }
     }

@@ -43,6 +43,25 @@ hexo clean && hexo g
 
 ![https://cloud.githubusercontent.com/assets/9530963/14064341/0fa3c754-f432-11e5-8ad7-5d063d4a0886.png](https://cloud.githubusercontent.com/assets/9530963/14064341/0fa3c754-f432-11e5-8ad7-5d063d4a0886.png)
 
+## 数学公式
+
+MathJax 4 只在需要的页面加载。在包含公式的文章的 front matter 中添加 `mathjax: true`：
+
+```md
+title: Lorem ipsum
+mathjax: true
+---
+```
+
+行间公式写在 `$$…$$` 或 `\[…\]` 之间，行内公式写在 `\(…\)` 之间。Markdown 会在 MathJax 之前渲染，定界符内的内容也不例外：
+
+- 反斜杠后接标点时是 Markdown 转义，反斜杠会消失，因此需要写两个：定界符写作 `\\(` 和 `\\[`，花括号写作 `\\{` 和 `\\}`，TeX 换行写作 `\\\\`。反斜杠后接字母（如 `\frac`）时无需改动。
+- `*` 和 `_` 可能被解析为强调：`$$a*b*c$$` 会渲染成 `$$a<em>b</em>c$$`，MathJax 无法识别。请写作 `\*` 和 `\_`。`x_1`、`a_{i}` 这类下标通常不受影响。
+
+如果文章标题或摘要中含有公式，首页和其他文章列表页也会加载 MathJax。
+
+从 MathJax 2 迁移：现在只加载 TeX 输入。手写的 `<script type="math/tex">` 元素需要改用上面的定界符（`<script type="math/tex; mode=display">` 改为 `$$…$$`）。不再加载 AsciiMath；在 Markdown 中，用反引号包裹的 AsciiMath 会变成行内代码，MathJax 从不排版代码。
+
 ## 评论插件
 
 Hexo-theme-apollo 支持两种评论插件：Disqus 和 Duoshuo. 请在 `theme/_config.yml` 文件中做如下配置:

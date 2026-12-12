@@ -46,6 +46,15 @@ cd themes/apollo
 git pull
 ```
 
+主题需要 Dart Sass 1.79.0 或更高版本，旧版本编译样式时会报 `Undefined function` 错误。更新主题后，在博客根目录升级渲染器和它使用的 Sass：
+
+``` bash
+npm install hexo-renderer-sass@latest
+npm update sass
+```
+
+第一条命令也会把 0.5.0 之前基于 LibSass（node-sass）的 hexo-renderer-sass 换成基于 Dart Sass 的版本。只升级渲染器不会更新锁文件中已有的 Sass 版本，所以第二条命令不能省略。
+
 ## License
 
 MIT

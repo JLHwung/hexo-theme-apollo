@@ -1,15 +1,15 @@
 @charset "utf-8";
 
-@import "_partial/normalize";
-@import "_partial/base";
-@import "_partial/a11y";
-@import "_partial/header";
-@import "_partial/home-post-list";
-@import "_partial/archive-post-list";
-@import "_partial/post";
-@import "_partial/footer";
-@import "_partial/mq";
-@import "_partial/copyright";
+@use "_partial/normalize";
+@use "_partial/base";
+@use "_partial/a11y";
+@use "_partial/header";
+@use "_partial/home-post-list";
+@use "_partial/archive-post-list";
+@use "_partial/post";
+@use "_partial/footer";
+@use "_partial/mq";
+@use "_partial/copyright";
 
 @font-face {
     font-family: 'sourcesanspro';
