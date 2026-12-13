@@ -10,7 +10,7 @@ block description
 meta(name="viewport", content="width=device-width, initial-scale=1")
 meta(name="theme-color" content=theme.themeColor)
 link(rel="icon", href=url_for(theme.favicon))
-link(rel="apple-touch-icon", href=url_for(theme.favicon))
+link(rel="apple-touch-icon", href=url_for(theme.apple_touch_icon || theme.favicon))
 
 - var cssEntry = css("scss/apollo")
 |!{cssEntry}

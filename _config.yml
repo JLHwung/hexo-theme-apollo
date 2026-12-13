@@ -5,6 +5,8 @@ menu:
     Rss: /atom.xml
 
 favicon: /favicon.png
+# iOS home screen icon, 180x180. Defaults to the favicon.
+apple_touch_icon:
 logo: /img/logo.png
 logo2x: /img/logo@2x.png
 logo3x: /img/logo@3x.png
